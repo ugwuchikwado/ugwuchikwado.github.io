@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ugwu Chikwado Augustine — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f0e;
+      --surface: #111614;
+      --surface2: #181f1c;
+      --border: #1e2a26;
+      --accent: #3ddc84;
+      --accent2: #00e5b0;
+      --text: #e8f0ec;
+      --muted: #7a9e8e;
+      --dim: #3a5045;
+      --red: #ff6b6b;
+      --amber: #ffcc44;
+      --font-head: 'DM Serif Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-code: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID LINES BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(11,15,14,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-code);
+      font-size: 0.95rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+        margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f0e;
+    }
+    .btn-primary:hover { background: var(--accent2); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--dim);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stack {
+      margin-top: 4rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .stack-pill {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── SECTION COMMON ── */
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 4rem;
+    }
+    .section-label {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-weight: 300; }
+    .about-text strong { color: var(--text); font-weight: 500; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .skill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .skill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .skill-dot.amber { background: var(--amber); }
+    .skill-dot.red { background: var(--red); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .project-num {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--dim);
+      margin-bottom: 1rem;
+    }
+    .project-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 300;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .tag {
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      color: var(--accent);
+      border: 1px solid var(--dim);
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+    .project-link {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+      width: fit-content;
+    }
+    .project-link:hover { color: var(--accent); }
+    .project-link::after { content: '→'; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+    .exp-date {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 0.25rem;
+    }
+    .exp-role { font-size: 1rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .exp-company { color: var(--accent); font-size: 0.875rem; margin-bottom: 0.6rem; font-family: var(--font-code); }
+    .exp-desc { color: var(--muted); font-size: 0.9rem; font-weight: 300; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); border-top: 1px solid var(--border); }
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .contact-cta h2 { margin-bottom: 0.75rem; }
+    .contact-cta p { color: var(--muted); font-weight: 300; max-width: 400px; margin-bottom: 2rem; }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+    .contact-link {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .contact-link:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    /* ── CURSOR DOT ── */
+    .cursor-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag  { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+    #hero h1   { animation: fadeUp 0.6s ease both; animation-delay: 0.25s; }
+    .hero-sub  { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
+    .hero-actions { animation: fadeUp 0.6s ease both; animation-delay: 0.55s; }
+    .hero-stack { animation: fadeUp 0.6s ease both; animation-delay: 0.7s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero, .section-inner { padding: 7rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .contact-inner { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      .contact-links { align-items: flex-start; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="dot"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo"><img src="chikwado.jpg" alt="Ugwu Chikwado Augustine" height="80" width="80"/></span>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Available for freelance</div>
+  <h1>Building things<br>with <em>PHP/Laravel</em><br>& the open web.</h1>
+  <p class="hero-sub">
+    Full-stack developer specialising in PHP/Laravel, REST APIs, and modern front-ends.
+    I turn complex problems into clean, maintainable systems.
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-primary">View my work</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  </div>
+  <div class="hero-stack">
+    <span class="stack-pill">Laravel Framework</span>
+    <span class="stack-pill">PHP</span>
+    <span class="stack-pill">Vue.js</span>
+    <span class="stack-pill">Livewire</span>
+    <span class="stack-pill">MySQL</span>
+    <span class="stack-pill">Bootstrap CSS</span>
+    <span class="stack-pill">Tailwind CSS</span>
+    <span class="stack-pill">Docker</span>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">// about</div>
+    <h2>Who I am.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a backend-focused full-stack developer with <strong>5+ years</strong> of experience building web applications using the <strong>PHP/Laravel ecosystem</strong>. I care deeply about architecture, code quality, and developer experience.</p>
+        <p>When I'm not writing Eloquent queries or crafting API resources, I'm mentoring junior developers at local tech meetups.</p>
+        <p>Based in Enugu State, Nigeria — available for remote work worldwide.</p>
+      </div>
+      <div>
+        <div class="skills-grid">
+          <div class="skill-item"><span class="skill-dot"></span>Laravel / PHP</div>
+          <div class="skill-item"><span class="skill-dot"></span>Livewire / Alpine</div>
+          <div class="skill-item"><span class="skill-dot amber"></span>Vue 3 / Inertia</div>
+          <div class="skill-item"><span class="skill-dot amber"></span>Tailwind CSS</div>
+          <div class="skill-item"><span class="skill-dot red"></span>MySQL / PostgreSQL</div>
+          <div class="skill-item"><span class="skill-dot red"></span>Bootstrap CSS</div>
+          <div class="skill-item"><span class="skill-dot"></span>REST API Design</div>
+          <div class="skill-item"><span class="skill-dot amber"></span>CI/CD / Docker</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">// projects</div>
+    <h2>Selected work.</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <h3>Uzoebo.com</h3>
+        <p>A B2B marketplace connecting smallholder farmers to urban buyers in Nigeria. Built end-to-end with Laravel, Bootstrap, and integrated Paystack for payments.</p>
+        <div class="project-tags">
+          <span class="tag">Laravel</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">Paystack</span>
+          <span class="tag">MySQL</span>
+        </div>
+        <a href="https://uzoebo.com" class="project-link">View project</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <h3>ACE-SPED</h3>
+        <p>An academic platform for academic excellence for Africa Centre of Excellence for Sustainable Power and Energy Development. Built with Laravel, Bootstrap, MYSQL</p>
+        <div class="project-tags">
+          <span class="tag">Laravel</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">Mysql</span>
+        </div>
+        <a href="https://www.acespedunn.edu.ng/" class="project-link">View project</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <h3>MIRAI DENCHI</h3>
+        <p>A platform for MIRAI DENCHI Nigeria Limited. Features Laravel, MYSQL,Boostrap</p>
+        <div class="project-tags">
+          <span class="tag">Laravel</span>
+          <span class="tag">Mysql</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+        <a href="https://miraidenchi.com/" class="project-link">View project</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <h3>Hotel Management System</h3>
+        <p>A hotel management system that record hotel activities including room and hall reservation, record keeping and sales. Integrated with Paystack for payments. Built with Laravel, MYSQL, Bootstrap</p>
+        <div class="project-tags">
+          <span class="tag">Laravel</span>
+          <span class="tag">MYSQL</span>
+          <span class="tag">Botstrap</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">// experience</div>
+    <h2>Where I've worked.</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-date">2020 – Present</div>
+        <div>
+          <div class="exp-role">Senior Laravel Developer</div>
+          <div class="exp-company">Uzoebo Nigeria · Enugu, Nigeria</div>
+          <div class="exp-desc">Lead developer on the merchant portal team. Architected a new microservices-compatible API layer reducing checkout latency by 40%. Mentored 3 junior developers.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-cta">
+      <div class="section-label">// contact</div>
+      <h2>Let's build<br>something together.</h2>
+      <p>Have a project in mind, need a Laravel specialist, or just want to talk code? I'm always open to the right conversations.</p>
+      <a href="mailto:austillo247@gmail.com" class="btn btn-primary">Send me an email</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:austillo247@gmail.com" class="contact-link">austillo247@gmail.com</a>
+      <a href="https://github.com/ugwuchikwado" class="contact-link">https://github.com/ugwuchikwado</a>
+      <!--<a href="https://linkedin.com/" class="contact-link">linkedin.com/in/</a>-->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Ugwu Chikwado</span>
+
+</footer>
+
+<script>
+  const dot = document.getElementById('dot');
+  document.addEventListener('mousemove', e => {
+    dot.style.left = (e.clientX - 3) + 'px';
+    dot.style.top  = (e.clientY - 3) + 'px';
+  });
+</script>
+
+</body>
+</html>
